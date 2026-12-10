@@ -855,8 +855,22 @@ def layernorm_backward_divide_std(dy, cache):
     
     return dy/divisble
 
-# Step 90 - layernorm_backward_full (not yet solved)
-# TODO: implement
+# Step 90 - layernorm_backward_full
+import numpy as np
+
+def layernorm_backward_full(dy, cache):
+    """Full LayerNorm backward. Return {'dx', 'dgamma', 'dbeta'}."""
+    # TODO: chain rule back through affine, divide-by-std, and subtract-mean.
+    dbeta = np.sum(dy, axis = 0)
+    dgamma = np.sum(dy * cache['x_hat'], axis=0)
+    xhat = dy * cache['gamma']
+    inv = 1/np.sqrt(cache['var']+cache['eps'])
+    mean = np.mean(xhat, axis = 1, keepdims=True)
+    newmean = np.mean(xhat*cache['x_hat'], axis=1, keepdims=True)
+    
+    dx = inv * (xhat-mean-cache['x_hat']*newmean)
+    
+    return {'dx':dx,'dgamma':dgamma,'dbeta':dbeta}
 
 # Step 91 - layernorm_backward_implementation (not yet solved)
 # TODO: implement
@@ -1083,6 +1097,9 @@ def layernorm_backward_divide_std(dy, cache):
 # Step 165 - generation_loop_for_n_steps (not yet solved)
 # TODO: implement
 
-# Step 166 - decode_final_sequence (not yet solved)
-# TODO: implement
+# Step 166 - decode_final_sequence
+def decode_final_sequence(generated_ids, itos):
+    """Decode a (1, T) id tensor into a string using itos."""
+    # TODO: take the single row of generated_ids and decode it into a string.
+    return decode_ids(generated_ids, itos)
 

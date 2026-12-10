@@ -99,7 +99,7 @@ python scaffold.py
 - [x] **87.** layernorm_forward_affine
 - [x] **88.** layernorm_backward_subtract_mean
 - [x] **89.** layernorm_backward_divide_std
-- [ ] **90.** layernorm_backward_full
+- [x] **90.** layernorm_backward_full
 - [ ] **91.** layernorm_backward_implementation
 - [ ] **92.** create_token_embedding
 - [ ] **93.** token_embedding_forward
@@ -175,7 +175,7 @@ python scaffold.py
 - [ ] **163.** sample_one_token
 - [ ] **164.** append_token_to_sequence
 - [ ] **165.** generation_loop_for_n_steps
-- [ ] **166.** decode_final_sequence
+- [x] **166.** decode_final_sequence
 
 ---
 
