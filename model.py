@@ -908,8 +908,24 @@ def token_embedding_forward(token_ids, embedding_matrix):
     
     return matrix,{'token_ids':token_ids,'vocab_size':embedding_matrix.shape[0]}
 
-# Step 94 - token_embedding_backward (not yet solved)
-# TODO: implement
+# Step 94 - token_embedding_backward
+import numpy as np
+
+def token_embedding_backward(d_out, cache):
+    # TODO: scatter-add d_out into a (vocab_size, d_model) dE using cache['token_ids'].
+    d_model = d_out.shape[-1]
+    de = np.zeros((cache['vocab_size'],d_model),dtype=d_out.dtype)
+    token_ids = cache['token_ids']
+    B = token_ids.shape[0]
+    T = token_ids.shape[1]
+
+    for b in range(B):
+        for t in range(T):
+           
+            v = token_ids[b,t]
+            g = d_out[b,t]
+            np.add.at(de,v,g)
+    return de
 
 # Step 95 - create_positional_embedding (not yet solved)
 # TODO: implement
